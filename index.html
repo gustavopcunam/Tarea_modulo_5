@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapas | Regresión & Clustering</title>
+  <style>
+    :root { --bg:#0f172a; --fg:#e2e8f0; --muted:#94a3b8; --card:#111827; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial;
+    }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15,23,42,0.85); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #1f2937;
+    }
+    .wrapper { max-width: 1200px; margin: 0 auto; padding: 14px 16px; }
+    h1 { margin: 0 0 6px; font-size: 18px; }
+    p { margin: 0; color: var(--muted); font-size: 14px; }
+    .links { margin-top: 8px; }
+    .links a {
+      color: #93c5fd; text-decoration: none; margin-right: 14px; font-size: 14px;
+      border: 1px solid #1f2937; padding: 6px 10px; border-radius: 999px;
+    }
+    .grid {
+      display: grid; gap: 16px; padding: 16px; max-width: 1200px; margin: 0 auto;
+      grid-template-columns: 1fr; 
+    }
+    @media(min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid #1f2937; border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column; min-height: 60vh;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .card header { position: static; background: transparent; border: none; }
+    .card h2 { font-size: 16px; margin: 12px 0 0; }
+    .card p { font-size: 13px; }
+    .frame-wrap { position: relative; padding-top: 56.25%; background:#0b1020; }
+    .frame-wrap iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+      background: #0b1020;
+    }
+    footer { text-align:center; color: var(--muted); font-size: 12px; padding: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrapper">
+      <h1>Mapas interactivos: Regresión & Clustering</h1>
+      <p>Vista pública (GitHub Pages). Usa los enlaces para abrir cada mapa a pantalla completa.</p>
+      <div class="links">
+        <a href="./mapa_regresion.html" target="_blank" rel="noopener">Abrir mapa de Regresión</a>
+        <a href="./mapa_clustering.html" target="_blank" rel="noopener">Abrir mapa de Clustering</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <header class="wrapper">
+        <h2>Mapa de Regresión</h2>
+        <p>Segmentos de precio y rango ±RMSE por ubicación.</p>
+      </header>
+      <div class="frame-wrap">
+        <iframe src="./mapa_regresion.html" title="Mapa Regresión"></iframe>
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="wrapper">
+        <h2>Mapa de Clustering</h2>
+        <p>Mercados estables, intermedios y volátiles por ZIP.</p>
+      </header>
+      <div class="frame-wrap">
+        <iframe src="./mapa_clustering.html" title="Mapa Clustering"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Hecho para despliegue estático. Asegúrate de subir también los archivos <code>mapa_regresion.html</code> y <code>mapa_clustering.html</code>.</span>
+  </footer>
+</body>
+</html>
